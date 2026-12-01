@@ -1,0 +1,13 @@
+{
+  "name": "internship-obe-portal",
+  "version": "1.0.0",
+  "description": "Outcome-Based Education (OBE) Internship, Rubric, Marks Entry, Admin & HOD Dashboard Portal",
+  "type": "module",
+  "main": "server.mjs",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: internship-obe-portal
+    runtime: node
+    plan: free
+    buildCommand: ""
+    startCommand: node server.mjs
+    healthCheckPath: /api/internships
+    envVars:
+      - key: NODE_ENV
+        value: production

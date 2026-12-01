@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Internship Marks Entry Form</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div>
+        <p class="eyebrow">Outcome-Based Education (OBE) • Evaluation &amp; Placement</p>
+        <h1>Internship Marks Entry Form</h1>
+      </div>
+      <div class="header-actions no-print">
+        <a href="index.html" class="nav-link-btn">← Internship Entry Form</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <form id="marksEntryForm" novalidate>
+      <section class="card">
+        <div class="card-header">
+          <span class="step-badge">1</span>
+          <div>
+            <h2>Select Created Internship</h2>
+            <p class="muted">Filter created internships by Academic Year, Department, and Semester, then select an internship to enter marks.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-3">
+          <div class="field">
+            <label for="filterYear">Academic Year <span class="req">*</span></label>
+            <select id="filterYear">
+              <option value="">-- Select Academic Year --</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="filterDepartment">Department <span class="req">*</span></label>
+            <select id="filterDepartment">
+              <option value="">-- Select Department --</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Semester <span class="req">*</span></label>
+            <div class="radio-group">
+              <label class="radio-pill">
+                <input type="radio" name="filterSemester" value="Odd" />
+                <span>Odd</span>
+              </label>
+              <label class="radio-pill">
+                <input type="radio" name="filterSemester" value="Even" />
+                <span>Even</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="field" style="margin-top: 8px;">
+          <label for="selectInternship">Created Internships <span class="req">*</span></label>
+          <select id="selectInternship">
+            <option value="">-- Select Academic Year, Department &amp; Semester first --</option>
+          </select>
+          <span class="hint" id="filterStatusHint"></span>
+        </div>
+      </section>
+
+      <!-- Populated once an internship is selected -->
+      <div id="marksWorkspace" class="hidden">
+        <section class="card">
+          <div class="card-header">
+            <span class="step-badge">2</span>
+            <div>
+              <h2>Selected Internship Overview</h2>
+              <p class="muted">Review internship details and mapped outcomes before entering rubric scores.</p>
+            </div>
+          </div>
+          <div id="selectedInternshipOverview"></div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <span class="step-badge">3</span>
+            <div>
+              <h2>Rubric-Based Marks Entry (5-Point Scale)</h2>
+              <p class="muted">Select a score (1 to 5) for each rubric criterion. Total rubric points are automatically converted to 20, 30, and 50 marks.</p>
+            </div>
+          </div>
+          <div id="marksRubricEventsContainer" class="rubric-events"></div>
+
+          <div class="grand-total-bar">
+            <span><strong>Grand Total Converted Marks:</strong></span>
+            <span class="grand-total-score" id="grandTotalScore">0.00 / 100 Marks</span>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <span class="step-badge">4</span>
+            <div>
+              <h2>Placement Conversion Details</h2>
+              <p class="muted">Record whether this internship converted into a full-time placement offer.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-3">
+            <div class="field">
+              <label>Internship Converted to Placement? <span class="req">*</span></label>
+              <div class="radio-group">
+                <label class="radio-pill">
+                  <input type="radio" name="convertedToPlacement" value="Yes" required />
+                  <span>Yes</span>
+                </label>
+                <label class="radio-pill">
+                  <input type="radio" name="convertedToPlacement" value="No" required />
+                  <span>No</span>
+                </label>
+              </div>
+              <span class="error-msg" data-error-for="convertedToPlacement"></span>
+            </div>
+
+            <div class="field hidden" id="ctcFieldContainer">
+              <label for="placementCtc">CTC (Cost to Company) <span class="req">*</span></label>
+              <input type="text" id="placementCtc" name="placementCtc" placeholder="e.g. 6.5 LPA" />
+              <span class="error-msg" data-error-for="placementCtc"></span>
+            </div>
+          </div>
+        </section>
+
+        <div class="submit-bar no-print">
+          <div id="marksValidationSummary" class="validation-summary hidden"></div>
+          <div class="submit-actions">
+            <button type="submit" class="btn btn-primary">Submit &amp; Save Marks</button>
+          </div>
+        </div>
+      </div>
+    </form>
+
+    <!-- Marks Submission Confirmation -->
+    <section id="marksResult" class="card result-card hidden">
+      <div class="result-header">
+        <div>
+          <span class="status-badge status-ok">Marks &amp; Placement Saved</span>
+          <h2>Internship Evaluation Marks Summary</h2>
+        </div>
+        <div class="no-print result-actions">
+          <button type="button" id="btnPrintMarks" class="btn btn-secondary">Print / Save PDF</button>
+          <button type="button" id="btnEditMarksAgain" class="btn btn-primary">Edit Marks</button>
+        </div>
+      </div>
+      <div id="marksResultBody"></div>
+    </section>
+  </main>
+
+  <script type="module" src="marks.js"></script>
+</body>
+</html>

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Internship Details &amp; Outcome-Based Rubric Form</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div>
+        <p class="eyebrow">Outcome-Based Education (OBE) • Internship Assessment</p>
+        <h1>Internship &amp; Rubric Entry Form</h1>
+      </div>
+      <div class="header-actions no-print">
+        <a href="marks.html" class="nav-link-btn">Marks Entry Form →</a>
+        <button type="button" id="btnLoadSample" class="btn btn-secondary">Load Sample Data</button>
+        <button type="button" id="btnResetForm" class="btn btn-ghost">Reset Draft</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <form id="internshipForm" novalidate>
+      <!-- Section 1: Academic & Student Details -->
+      <section class="card" id="sec-basic">
+        <div class="card-header">
+          <span class="step-badge">1</span>
+          <div>
+            <h2>Academic &amp; Student Information</h2>
+            <p class="muted">Enter academic session, branch, and student details.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-3">
+          <div class="field">
+            <label for="academicYear">Academic Year <span class="req">*</span></label>
+            <select id="academicYear" name="academicYear" required>
+              <option value="">-- Select Academic Year --</option>
+            </select>
+            <span class="error-msg" data-error-for="academicYear"></span>
+          </div>
+
+          <div class="field">
+            <label for="department">Department <span class="req">*</span></label>
+            <select id="department" name="department" required>
+              <option value="">-- Select Department --</option>
+            </select>
+            <span class="error-msg" data-error-for="department"></span>
+          </div>
+
+          <div class="field">
+            <label>Semester <span class="req">*</span></label>
+            <div class="radio-group" id="semesterGroup">
+              <label class="radio-pill">
+                <input type="radio" name="semester" value="Odd" required />
+                <span>Odd</span>
+              </label>
+              <label class="radio-pill">
+                <input type="radio" name="semester" value="Even" required />
+                <span>Even</span>
+              </label>
+            </div>
+            <span class="error-msg" data-error-for="semester"></span>
+          </div>
+        </div>
+
+        <div class="grid grid-3">
+          <div class="field">
+            <label for="studentName">Name of Student <span class="req">*</span></label>
+            <input type="text" id="studentName" name="studentName" placeholder="e.g. Aarav Sharma" required />
+            <span class="error-msg" data-error-for="studentName"></span>
+          </div>
+
+          <div class="field">
+            <label for="studentEmail">Student Email ID <span class="req">*</span></label>
+            <input type="email" id="studentEmail" name="studentEmail" placeholder="student@college.edu" required />
+            <span class="error-msg" data-error-for="studentEmail"></span>
+          </div>
+
+          <div class="field">
+            <label for="studentMobile">Student Mobile <span class="req">*</span></label>
+            <input type="tel" id="studentMobile" name="studentMobile" placeholder="10-digit mobile number" maxlength="15" required />
+            <span class="error-msg" data-error-for="studentMobile"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: College Guide & Industry Mentor -->
+      <section class="card" id="sec-mentors">
+        <div class="card-header">
+          <span class="step-badge">2</span>
+          <div>
+            <h2>College Guide &amp; Industry Mentor Details</h2>
+            <p class="muted">Provide contact details for the internal faculty guide and external industry mentor.</p>
+          </div>
+        </div>
+
+        <h3 class="sub-heading">College Guide</h3>
+        <div class="grid grid-3">
+          <div class="field">
+            <label for="guideName">Name of Guide (College) <span class="req">*</span></label>
+            <input type="text" id="guideName" name="guideName" placeholder="e.g. Dr. Priya Kulkarni" required />
+            <span class="error-msg" data-error-for="guideName"></span>
+          </div>
+
+          <div class="field">
+            <label for="guideEmail">Email ID of Guide <span class="req">*</span></label>
+            <input type="email" id="guideEmail" name="guideEmail" placeholder="guide@college.edu" required />
+            <span class="error-msg" data-error-for="guideEmail"></span>
+          </div>
+
+          <div class="field">
+            <label for="guideMobile">Guide Mobile <span class="req">*</span></label>
+            <input type="tel" id="guideMobile" name="guideMobile" placeholder="10-digit mobile number" maxlength="15" required />
+            <span class="error-msg" data-error-for="guideMobile"></span>
+          </div>
+        </div>
+
+        <h3 class="sub-heading">Industry &amp; Mentor</h3>
+        <div class="grid grid-4">
+          <div class="field">
+            <label for="industryName">Industry Name <span class="req">*</span></label>
+            <input type="text" id="industryName" name="industryName" placeholder="e.g. Acme Tech Pvt. Ltd." required />
+            <span class="error-msg" data-error-for="industryName"></span>
+          </div>
+
+          <div class="field">
+            <label for="mentorName">Industry Mentor Name <span class="req">*</span></label>
+            <input type="text" id="mentorName" name="mentorName" placeholder="e.g. Rajesh Verma" required />
+            <span class="error-msg" data-error-for="mentorName"></span>
+          </div>
+
+          <div class="field">
+            <label for="mentorEmail">Industry Mentor Email ID <span class="req">*</span></label>
+            <input type="email" id="mentorEmail" name="mentorEmail" placeholder="mentor@company.com" required />
+            <span class="error-msg" data-error-for="mentorEmail"></span>
+          </div>
+
+          <div class="field">
+            <label for="mentorMobile">Industry Mentor Mobile <span class="req">*</span></label>
+            <input type="tel" id="mentorMobile" name="mentorMobile" placeholder="10-digit mobile number" maxlength="15" required />
+            <span class="error-msg" data-error-for="mentorMobile"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Complex Engineering Problem & SDGs -->
+      <section class="card" id="sec-cep">
+        <div class="card-header">
+          <span class="step-badge">3</span>
+          <div>
+            <h2>Complex Engineering Problem &amp; Sustainability Mapping</h2>
+            <p class="muted">Specify whether the internship addresses a Complex Engineering Problem and map relevant SDGs.</p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Complex Engineering Problem Solved? <span class="req">*</span></label>
+          <div class="radio-group" id="cepGroup">
+            <label class="radio-pill">
+              <input type="radio" name="complexProblemSolved" value="Yes" required />
+              <span>Yes</span>
+            </label>
+            <label class="radio-pill">
+              <input type="radio" name="complexProblemSolved" value="No" required />
+              <span>No</span>
+            </label>
+          </div>
+          <span class="error-msg" data-error-for="complexProblemSolved"></span>
+        </div>
+
+        <div id="cepDetailsContainer" class="conditional-box hidden">
+          <div class="field">
+            <label for="problemStatement">Problem Statement <span class="req">*</span></label>
+            <textarea id="problemStatement" name="problemStatement" rows="3" placeholder="Describe the complex engineering problem solved during the internship..."></textarea>
+            <span class="error-msg" data-error-for="problemStatement"></span>
+          </div>
+
+          <div class="field">
+            <label>Sustainability Development Goals (SDGs) Mapped <span class="req">*</span></label>
+            <p class="hint">Select all UN Sustainable Development Goals addressed by this problem statement.</p>
+            <div id="sdgGrid" class="sdg-grid"></div>
+            <span class="error-msg" data-error-for="sdgs"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: PO & PSO Mapping -->
+      <section class="card" id="sec-po-pso">
+        <div class="card-header">
+          <span class="step-badge">4</span>
+          <div>
+            <h2>Program Outcomes (PO 1–11) &amp; Program Specific Outcomes (PSO) Mapping</h2>
+            <p class="muted">Select all POs and department-specific PSOs addressed by this internship. Every selected outcome must appear in at least one criterion across the evaluation rubrics below.</p>
+          </div>
+        </div>
+
+        <div class="outcome-layout">
+          <div>
+            <div class="section-toolbar">
+              <h3 class="sub-heading">Program Outcomes (PO 1 – PO 11)</h3>
+              <span class="count-pill" id="poSelectedCount">0 selected</span>
+            </div>
+            <div id="poList" class="outcome-list"></div>
+          </div>
+
+          <div>
+            <div class="section-toolbar">
+              <h3 class="sub-heading">Program Specific Outcomes (PSO)</h3>
+              <span class="count-pill" id="psoSelectedCount">0 selected</span>
+            </div>
+            <div id="psoList" class="outcome-list">
+              <div class="empty-state">Select a <strong>Department</strong> in Section 1 to view and map branch-specific PSOs.</div>
+            </div>
+          </div>
+        </div>
+        <span class="error-msg" data-error-for="poPsoMapping"></span>
+      </section>
+
+      <!-- Section 5: Rubric-Based Evaluation Definition -->
+      <section class="card" id="sec-rubrics">
+        <div class="card-header">
+          <span class="step-badge">5</span>
+          <div>
+            <h2>Evaluation Rubrics Definition (5-Point Scale)</h2>
+            <p class="muted">
+              Define criteria for each evaluation event, map each criterion to one or more selected POs/PSOs, and specify performance indicators on a 5-point scale.
+              Marks are entered separately on the <a href="marks.html">Marks Entry Form</a>.
+            </p>
+          </div>
+        </div>
+
+        <div class="coverage-panel" id="coveragePanel">
+          <div class="coverage-header">
+            <div>
+              <h3>PO / PSO Coverage Matrix Across All Evaluation Events</h3>
+              <p class="hint">Every mapped PO/PSO must appear in at least one criterion across all evaluation events before submission.</p>
+            </div>
+            <span id="coverageOverallBadge" class="status-badge status-warn">No outcomes mapped yet</span>
+          </div>
+          <div id="coverageMatrixWrapper" class="table-scroll"></div>
+        </div>
+
+        <div id="rubricEventsContainer" class="rubric-events"></div>
+        <span class="error-msg" data-error-for="rubrics"></span>
+      </section>
+
+      <!-- Submission Bar -->
+      <div class="submit-bar no-print">
+        <div id="validationSummary" class="validation-summary hidden"></div>
+        <div class="submit-actions">
+          <button type="submit" id="btnSubmit" class="btn btn-primary">Save &amp; Create Internship</button>
+        </div>
+      </div>
+    </form>
+
+    <!-- Created Internship Confirmation View -->
+    <section id="submissionResult" class="card result-card hidden">
+      <div class="result-header">
+        <div>
+          <span class="status-badge status-ok">Internship &amp; Rubrics Saved</span>
+          <h2>Internship Created Successfully</h2>
+        </div>
+        <div class="no-print result-actions">
+          <a id="linkGoToMarks" href="marks.html" class="nav-link-btn">Enter Marks for This Internship →</a>
+          <button type="button" id="btnCreateAnother" class="btn btn-secondary">Create Another Internship</button>
+          <button type="button" id="btnPrintSummary" class="btn btn-secondary">Print / Save PDF</button>
+        </div>
+      </div>
+      <div id="submissionSummaryBody"></div>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

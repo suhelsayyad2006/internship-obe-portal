@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HOD Internship Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div>
+        <p class="eyebrow">Outcome-Based Education (OBE) • Head of Department</p>
+        <h1>HOD Internship Dashboard</h1>
+        <p class="muted hidden" id="hodDepartmentBanner" style="color: #d9f99d; font-weight: 600;"></p>
+      </div>
+      <div class="header-actions no-print hidden" id="hodHeaderActions">
+        <button type="button" id="btnRefreshData" class="btn btn-secondary">Refresh Data</button>
+        <button type="button" id="btnPrintDashboard" class="btn btn-secondary">Print / Save PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Department & Password Gate -->
+    <section class="card login-card" id="loginSection">
+      <div class="card-header">
+        <span class="step-badge">🔒</span>
+        <div>
+          <h2>HOD Authentication</h2>
+          <p class="muted">Select your department and enter the department HOD password to view your dashboard.</p>
+        </div>
+      </div>
+
+      <form id="loginForm" novalidate>
+        <div class="field" style="margin-bottom: 14px;">
+          <label for="loginDepartment">Department <span class="req">*</span></label>
+          <select id="loginDepartment" required>
+            <option value="">-- Select Department --</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="hodPassword">HOD Password <span class="req">*</span></label>
+          <input type="password" id="hodPassword" placeholder="Enter department password" required autocomplete="current-password" />
+          <span class="error-msg" id="loginError"></span>
+        </div>
+
+        <div style="margin-top: 16px;">
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Unlock HOD Dashboard</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Dashboard Content (Hidden until authenticated) -->
+    <div id="dashboardContent" class="hidden">
+      <!-- Filters -->
+      <section class="card no-print">
+        <div class="card-header">
+          <span class="step-badge">1</span>
+          <div>
+            <h2>Filter Department Internships</h2>
+            <p class="muted">Filter your department's internship records, SDG analysis, and PO attainment by Academic Year and Semester.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-3">
+          <div class="field">
+            <label for="hodFilterYear">Academic Year</label>
+            <select id="hodFilterYear">
+              <option value="">All Academic Years</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="hodFilterSemester">Semester</label>
+            <select id="hodFilterSemester">
+              <option value="">All Semesters</option>
+              <option value="Odd">Odd</option>
+              <option value="Even">Even</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="hodLockedDepartment">Department</label>
+            <input type="text" id="hodLockedDepartment" readonly style="background: #f1f5f9; font-weight: 600;" />
+          </div>
+        </div>
+      </section>
+
+      <!-- KPI Summary -->
+      <div class="kpi-grid" id="kpiGrid"></div>
+
+      <!-- Internships Table (Read-only, no delete options) -->
+      <section class="card">
+        <div class="card-header">
+          <span class="step-badge">2</span>
+          <div>
+            <h2>Department Internship Records</h2>
+            <p class="muted">Overview of all internships, Complex Engineering Problem &amp; SDG mappings, marks, and placement conversion.</p>
+          </div>
+        </div>
+
+        <div class="table-scroll" id="internshipsTableWrapper"></div>
+      </section>
+
+      <!-- PO Attainment Analysis -->
+      <section class="card">
+        <div class="card-header">
+          <span class="step-badge">3</span>
+          <div>
+            <h2>Program Outcome (PO 1–11) Attainment Analysis</h2>
+            <p class="muted">
+              Target: Students scoring &ge; 80% marks in criteria mapped to a PO.
+              Attainment Levels: <strong>Level 3</strong> (&ge; 80% students), <strong>Level 2</strong> (&ge; 70% students), <strong>Level 1</strong> (&ge; 60% students), <strong>Level 0</strong> (&lt; 60% students).
+            </p>
+          </div>
+        </div>
+
+        <div class="table-scroll" id="poAttainmentWrapper"></div>
+      </section>
+
+      <!-- SDG-Wise Analysis -->
+      <section class="card">
+        <div class="card-header">
+          <span class="step-badge">4</span>
+          <div>
+            <h2>SDG-Wise Analysis</h2>
+            <p class="muted">Distribution of Sustainable Development Goals mapped across Complex Engineering Problem internships in this department.</p>
+          </div>
+        </div>
+
+        <div class="table-scroll" id="sdgAnalysisWrapper"></div>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="hod_dashboard.js"></script>
+</body>
+</html>

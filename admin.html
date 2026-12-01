@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Internship Admin Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div>
+        <p class="eyebrow">Outcome-Based Education (OBE) • Administration</p>
+        <h1>Internship Admin Dashboard</h1>
+      </div>
+      <div class="header-actions no-print hidden" id="adminHeaderActions">
+        <button type="button" id="btnRefreshData" class="btn btn-secondary">Refresh Data</button>
+        <button type="button" id="btnPrintDashboard" class="btn btn-secondary">Print / Save PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Password Gate -->
+    <section class="card login-card" id="loginSection">
+      <div class="card-header">
+        <span class="step-badge">🔒</span>
+        <div>
+          <h2>Admin Authentication</h2>
+          <p class="muted">Enter the administrator password to access internship records, SDG analytics, and PO attainment.</p>
+        </div>
+      </div>
+
+      <form id="loginForm" novalidate>
+        <div class="field">
+          <label for="adminPassword">Password <span class="req">*</span></label>
+          <input type="password" id="adminPassword" placeholder="Enter admin password" required autocomplete="current-password" />
+          <span class="error-msg" id="loginError"></span>
+        </div>
+        <div style="margin-top: 16px;">
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Unlock Admin Dashboard</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Dashboard Content (Hidden until authenticated) -->
+    <div id="dashboardContent" class="hidden">
+      <!-- Filters -->
+      <section class="card no-print">
+        <div class="card-header">
+          <span class="step-badge">1</span>
+          <div>
+            <h2>Filter Internships</h2>
+            <p class="muted">Filter records, SDG analysis, and PO attainment dynamically by Academic Year, Semester, and Department.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-3">
+          <div class="field">
+            <label for="adminFilterYear">Academic Year</label>
+            <select id="adminFilterYear">
+              <option value="">All Academic Years</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="adminFilterSemester">Semester</label>
+            <select id="adminFilterSemester">
+              <option value="">All Semesters</option>
+              <option value="Odd">Odd</option>
+              <option value="Even">Even</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="adminFilterDepartment">Department</label>
+            <select id="adminFilterDepartment">
+              <option value="">All Departments</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- KPI Summary -->
+      <div class="kpi-grid" id="kpiGrid"></div>
+
+      <!-- Internships Table -->
+      <section class="card">
+        <div class="card-header">
+          <span class="step-badge">2</span>
+          <div>
+            <h2>Internship Records Management</h2>
+            <p class="muted">View all matching internships. You can delete only the marks (preserving rubrics and details) or delete the entire internship record.</p>
+          </div>
+        </div>
+
+        <div class="table-scroll" id="internshipsTableWrapper"></div>
+      </section>
+
+      <!-- PO Attainment Analysis -->
+      <section class="card">
+        <div class="card-header">
+          <span class="step-badge">3</span>
+          <div>
+            <h2>Program Outcome (PO 1–11) Attainment Analysis</h2>
+            <p class="muted">
+              Target: Students scoring &ge; 80% marks in criteria mapped to a PO.
+              Attainment Levels: <strong>Level 3</strong> (&ge; 80% students), <strong>Level 2</strong> (&ge; 70% students), <strong>Level 1</strong> (&ge; 60% students), <strong>Level 0</strong> (&lt; 60% students).
+            </p>
+          </div>
+        </div>
+
+        <div class="table-scroll" id="poAttainmentWrapper"></div>
+      </section>
+
+      <!-- SDG-Wise Analysis -->
+      <section class="card">
+        <div class="card-header">
+          <span class="step-badge">4</span>
+          <div>
+            <h2>SDG-Wise Analysis</h2>
+            <p class="muted">Distribution of Sustainable Development Goals mapped across Complex Engineering Problem internships.</p>
+          </div>
+        </div>
+
+        <div class="table-scroll" id="sdgAnalysisWrapper"></div>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="admin.js"></script>
+</body>
+</html>
